@@ -338,7 +338,8 @@ body.mo .mfoot{opacity:1}
 .fan.in .av:hover{transform:translate(calc(var(--i) * var(--sp)),calc(var(--i) * var(--i) * 7px - 18px)) rotate(0deg) scale(1.1);z-index:9;box-shadow:0 22px 40px -14px rgba(34,36,39,.45);transition-delay:0s}
 .av .nm{position:absolute;left:50%;bottom:-38px;transform:translate(-50%,6px);white-space:nowrap;font-size:13px;font-weight:500;color:var(--ink);background:var(--bg);padding:5px 10px;border-radius:99px;box-shadow:0 6px 18px -8px rgba(34,36,39,.3);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
 .av{overflow:visible}.av .ph{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:grid;place-items:center}
-.av:hover .nm{opacity:1;transform:translate(-50%,0)}
+.av:hover .nm,.av:focus-visible .nm{opacity:1;transform:translate(-50%,0)}
+.fan.in .av:focus-visible{transform:translate(calc(var(--i) * var(--sp)),calc(var(--i) * var(--i) * 7px - 18px)) rotate(0deg) scale(1.1);z-index:9;outline:none;box-shadow:0 0 0 3px var(--c)}
 .fan{--sp:clamp(46px,5.4vw,78px)}
 @media(max-width:860px){.tm .g{grid-template-columns:1fr}.fan{--sp:clamp(40px,11vw,64px)}}
 </style>
@@ -698,8 +699,8 @@ const smDelay=()=>smH.forEach(h=>{let top=null,ln=-1,k=0;h.querySelectorAll('.wm
 smDelay();addEventListener('resize',smDelay);document.fonts&&document.fonts.ready.then(smDelay);
 document.querySelectorAll('.sc').forEach(c=>c.setAttribute('data-r',''));
 /* team fan */
-const team=[1,2,3,4,5,6].map(n=>`t/t${n}.jpg`);
-$('fan').innerHTML=team.map((src,j)=>{const i=j-2.5;return `<div class="av" style="--i:${i};--k:${Math.abs(i)};z-index:${Math.round(6-Math.abs(i))}"><span class="ph"><img src="${src}" alt="Člen týmu Imperial Vision"></span></div>`}).join('');
+const team=['Pavel Kolaja','Oldřich Kolaja','Marie Kolajová','Bohumil Siedl','Martin Gajdošík','Roman Mik'];
+$('fan').innerHTML=team.map((nm,j)=>{const i=j-2.5;return `<div class="av" tabindex="0" style="--i:${i};--k:${Math.abs(i)};z-index:${Math.round(6-Math.abs(i))}"><span class="ph"><img src="t/t${j+1}.jpg" alt="${nm}"></span><span class="nm">${nm}</span></div>`}).join('');
 $('fan').setAttribute('data-r','');
 document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
 /* partners odometer */

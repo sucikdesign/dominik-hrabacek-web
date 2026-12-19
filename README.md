@@ -18,4 +18,3 @@ Statický web bez build kroku: stačí nahrát obsah repozitáře na hosting, ne
 - Stránku GDPR / ochrana osobních údajů a odkaz v patičce.
 - Povinné údaje o zprostředkovateli (vázaný zástupce, IČO, registr ČNB).
 - Ověřit e-mail `dominik.hrabacek@imperialvision.cz`.
-- Jména členů týmu.
