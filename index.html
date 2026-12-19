@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dominik Hrabáček — finanční poradce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--c:#B0103A;--c2:#8C0C2E;--dk:#222427;--pa:#F7E1E6;--lt:#F4F2F1;--ink:#222427;--g:#787B80;--line:#E6E4E2;--f:"Geist",Arial,sans-serif;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0;font-weight:500}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,3vw,40px)}
+.sec{padding-block:clamp(96px,13vw,180px)}
+.eye{display:block;font-size:14px;font-weight:500;color:var(--c);margin-bottom:20px}
+.eye .dim{opacity:.45;margin-left:.3em}
+.h2{font-size:clamp(36px,4.6vw,64px);line-height:1.02;letter-spacing:-.035em}
+.lead{font-size:17px;line-height:1.5;color:var(--g);font-weight:400;max-width:420px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:99px;background:var(--c);color:#fff;font:500 15px var(--f);border:0;cursor:pointer;overflow:hidden;transition:background .3s}
+.btn:hover{background:var(--c2)}
+.btn.dk{background:var(--dk)}.btn.dk:hover{background:#000}
+.btn.ln{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.btn.ln:hover{background:var(--dk);color:#fff;box-shadow:none}
+.btn.wh{background:#fff;color:var(--ink)}.btn.wh:hover{background:var(--pa)}
+.roll{display:inline-flex;overflow:hidden;height:1.3em;line-height:1.3em}
+.roll b{display:inline-block;font-weight:inherit;white-space:pre;transition:transform .5s cubic-bezier(.7,0,.2,1);text-shadow:0 1.3em 0 currentColor}
+a:hover .roll b,button:hover .roll b{transform:translateY(-1.3em)}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+[data-r]{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}[data-r]{opacity:1;transform:none}#ld{display:none}}
+</style>
+</head>
+<body>
+
+<style>
+#ld{position:fixed;inset:0;z-index:99;background:var(--c);display:grid;place-items:center;transition:transform .9s cubic-bezier(.8,0,.2,1)}
+#ld.done{transform:translateY(-100%)}
+#ld svg{width:72px;fill:#fff;animation:pop .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+</style>
+<div id="ld" aria-hidden="true"><svg viewBox="0 0 64 40"><path d="M0 4a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z"/><path d="M18 0h26a20 20 0 0 1 0 40H18z"/></svg></div>
+
+<style>
+header{position:sticky;top:0;z-index:40;padding:8px clamp(8px,.8vw,12px) 0}
+header.scr .nav{box-shadow:0 8px 24px rgba(34,36,39,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:var(--r);transition:box-shadow .3s}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:32px;height:20px;fill:var(--c)}
+.logo b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.rt{display:flex;align-items:center;gap:10px}
+.nav .btn{height:44px;font-size:14px}
+#mb{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 6px 0 18px;border-radius:99px;border:0;background:var(--lt);color:var(--ink);font:500 14px var(--f);cursor:pointer;transition:background .3s}
+#mb:hover{background:var(--pa)}
+#mb .mi{display:flex;align-items:flex-end;justify-content:center;gap:2.5px;width:32px;height:32px;padding-bottom:10px;border-radius:50%;background:var(--dk);transition:background .3s}
+#mb:hover .mi{background:var(--c)}
+#mb i{display:block;width:3px;height:12px;border-radius:1.5px;background:#fff;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+#mb i:nth-child(1){transform:scaleY(.5)}#mb i:nth-child(2){transform:scaleY(.8)}#mb i:nth-child(3){transform:scaleY(.65)}
+#mb:hover i:nth-child(1){transform:scaleY(.4)}#mb:hover i:nth-child(2){transform:scaleY(.7);transition-delay:.06s}
+#mb:hover i:nth-child(3){transform:scaleY(1);transition-delay:.12s}
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(34,36,39,.35);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+body.mo .scrim{opacity:1;visibility:visible}
+.menu{position:fixed;top:clamp(8px,.8vw,12px);right:clamp(8px,.8vw,12px);bottom:clamp(8px,.8vw,12px);z-index:60;width:min(520px,calc(100vw - 16px));background:var(--dk);color:#fff;border-radius:var(--r);display:flex;flex-direction:column;padding:clamp(22px,3vw,36px);transform:translateX(calc(100% + 24px));transition:transform .7s cubic-bezier(.7,0,.2,1);visibility:hidden}
+body.mo .menu{transform:none;visibility:visible}
+body.mo{overflow:hidden}
+.mtop{display:flex;justify-content:space-between;align-items:center}
+.mtop .eye{margin:0;color:#F3A5B7}
+.menu .x{width:44px;height:44px;border-radius:50%;border:0;background:#2F3236;color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:transform .4s,background .3s}
+.menu .x:hover{transform:rotate(90deg);background:var(--c)}
+.mlinks{display:flex;flex-direction:column;align-items:flex-start;margin:auto 0}
+.mlinks a{position:relative;transition:opacity .4s}
+.mlinks:hover a:not(:hover){opacity:.35}
+
+
+
+.mlinks a{display:flex;align-items:center;gap:0;clip-path:inset(0 -1em -.12em 0);font-size:clamp(34px,4.2vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1.18}
+.mlinks a>span{display:block;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.8,.2,1),color .3s}
+body.mo .mlinks a>span{transform:none}
+.mlinks .roll{height:1.22em;line-height:1.22em}
+.mlinks .roll b{text-shadow:0 1.22em 0 #F3A5B7}
+.mlinks a:hover .roll b,.mlinks a:focus-visible .roll b{transform:translateY(-1.22em)}
+.mfoot{display:grid;gap:4px;padding-top:22px;border-top:1px solid #3A3D41;font-size:15px;color:#BFC2C6;opacity:0;transition:opacity .6s .5s}
+body.mo .mfoot{opacity:1}
+.mfoot a:hover{color:#fff}
+.mfoot .btn{margin-top:16px;justify-self:start}
+@media(max-width:600px){.nav .btn{display:none}}
+</style>
+<header id="hd">
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="Dominik Hrabáček, úvod"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M0 4a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z"/><path d="M18 0h26a20 20 0 0 1 0 40H18z"/></svg><b>Dominik Hrabáček</b></a>
+  <div class="rt"><button id="tg" class="tg" aria-label="Přepnout tmavý režim" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><a class="btn" href="#kontakt"><span class="roll" data-t="Domluvit schůzku"></span></a>
+  <button id="mb" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mn"><span class="roll" data-t="Menu"></span><span class="mi"><i></i><i></i><i></i></span></button></div>
+ </div>
+</header>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<nav class="menu" id="mn" aria-label="Hlavní menu">
+ <div class="mtop"><span class="eye">Menu</span><button class="x" id="mx" aria-label="Zavřít menu">×</button></div>
+ <div class="mlinks" id="mlinks"></div>
+ <div class="mfoot"><a href="mailto:dominik.hrabacek@imperialvision.cz">dominik.hrabacek@imperialvision.cz</a><a href="tel:+420732721306">+420 732 721 306</a><span>nám. T. G. Masaryka 2433, Zlín</span><span>Masarykovo nám. 42, Valašské Klobouky</span><a class="btn" href="#kontakt"><span class="roll" data-t="Domluvit schůzku"></span></a></div>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:calc(100svh - 76px);max-height:920px;gap:clamp(8px,.8vw,12px);padding:0 clamp(8px,.8vw,12px) clamp(8px,.8vw,12px)}
+.hl{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(40px,6vw,88px) clamp(14px,3vw,40px) clamp(24px,3vw,40px)}
+.hl h1{font-size:clamp(52px,7.4vw,118px);line-height:.92;letter-spacing:-.055em}
+.hl h1 em{font-style:normal;color:var(--c)}
+.hl h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .08em;margin:0 -.1em -.08em}
+.hl h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.go .hl h1 .w>span{transform:none}
+.hl .sub{font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:var(--g);font-weight:400;max-width:400px;margin:32px 0 36px}
+.hl .btns{display:flex;flex-wrap:wrap;gap:10px}
+.fade{opacity:0;transform:translateY(16px);transition:opacity 1s .6s,transform 1s .6s}
+.go .fade{opacity:1;transform:none}
+.hmeta{display:flex;flex-wrap:wrap;gap:8px 36px;font-size:14px;color:var(--g);margin-top:48px}
+.hmeta b{color:var(--ink);font-weight:500;display:block}
+.hp{position:relative;border-radius:var(--r);overflow:hidden;background:#62656A;min-height:520px}
+.hp img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;object-position:50% 22%;will-change:transform;transform:scale(1.08);transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.go .hp img{transform:scale(1)}
+.hp .card{position:absolute;left:clamp(14px,2vw,24px);bottom:clamp(14px,2vw,24px);right:clamp(14px,2vw,24px);display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border-radius:12px;padding:16px 18px}
+.hp .card small{display:block;color:var(--g);font-size:13px}
+.hp .card b{font-weight:500;font-size:16px}
+.hp .card a{display:grid;place-items:center;width:44px;height:44px;flex:none;color:var(--dk);transition:color .3s}
+.hp .card a svg{width:32px;height:20px;fill:currentColor;overflow:visible}
+.hp .card a .bar{transform-box:fill-box;transform-origin:0 100%;transition:transform .6s cubic-bezier(.65,0,.25,1)}
+.hp .card a:hover{color:var(--c)}
+.hp .card a:hover .bar{transform:rotate(-90deg)}
+.hp .ivl{position:absolute;left:auto;top:clamp(18px,2.4vw,30px);right:clamp(18px,2.4vw,30px);width:clamp(80px,7vw,108px);height:auto;object-fit:contain;transform:none;opacity:0;transition:opacity 1s 1s}
+.go .hp .ivl{opacity:1}
+.hp #hpi{z-index:1}.hp .cut{z-index:3;pointer-events:none}
+.hp .card,.hp .ivl{z-index:6}
+.orb{position:absolute;inset:0;pointer-events:none}
+.gl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:14px;padding:14px 24px 14px 14px;border-radius:20px;color:#fff;text-decoration:none;white-space:nowrap;
+ background:rgba(255,255,255,.16);backdrop-filter:blur(16px) saturate(1.8);-webkit-backdrop-filter:blur(16px) saturate(1.8);
+ border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -12px 24px rgba(255,255,255,.06),0 18px 40px -16px rgba(20,20,24,.45);
+ will-change:transform,opacity;transition:background .35s,border-color .35s,box-shadow .35s;opacity:0}
+.go .gl{opacity:1}
+.gl.fr{pointer-events:auto}
+.gl i{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);flex:none;transition:background .35s}
+.gl i svg{width:20px;height:20px}
+.gl b{display:block;font-size:18px;font-weight:500;letter-spacing:-.015em;line-height:1.2}
+.gl small{display:block;font-size:13.5px;opacity:.82}
+.gl:hover,.gl:focus-visible{background:rgba(176,16,58,.75);border-color:rgba(255,190,205,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 50px -16px rgba(120,10,40,.6)}
+.gl:hover i,.gl:focus-visible i{background:rgba(255,255,255,.2)}
+@media(max-width:600px){.gl{padding:9px 14px 9px 9px;gap:9px;border-radius:14px}.gl i{width:32px;height:32px;border-radius:10px}.gl i svg{width:16px;height:16px}.gl b{font-size:14px}.gl small{font-size:11px}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;max-height:none}.hl{padding-top:40px}.hp{min-height:0;aspect-ratio:4/5}.hmeta{margin-top:36px}}
+</style>
+<section class="hero" id="top">
+ <div class="hl">
+  <div>
+   <span class="eye fade" style="transition-delay:.2s">Finanční poradce <span class="dim">Zlín a Valašské Klobouky</span></span>
+   <h1 id="h1">Finance s <em>jasným</em> plánem.</h1>
+   <p class="sub fade">Hypotéky, investice a pojištění. Srozumitelně, na míru a bez tlaku.</p>
+   <div class="btns fade" style="transition-delay:.75s"><a class="btn" href="#kontakt"><span class="roll" data-t="Nezávazná schůzka"></span></a><a class="btn ln" href="#check"><span class="roll" data-t="Udělat finanční check"></span></a></div>
+  </div>
+  <div class="hmeta fade" style="transition-delay:.9s"><span><b>První schůzka</b>zdarma</span><span><b>Kanceláře</b>Zlín a Val. Klobouky</span><span><b>Konzultace</b>osobně i online</span></div>
+ </div>
+ <div class="hp">
+  <img id="hpi" src="dominik.jpg" alt="Dominik Hrabáček, finanční poradce" fetchpriority="high">
+  <div class="orb" id="orb">
+   
+   
+  </div>
+  <img class="ivl" src="iv.png" alt="Imperial Vision" width="640" height="218">
+  <div class="card"><div><small>Finanční poradce</small><b>Dominik Hrabáček</b></div><a href="#kontakt" aria-label="Kontakt"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="bar" d="M0 4a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z"/><path d="M18 0h26a20 20 0 0 1 0 40H18z"/></svg></a></div>
+ </div>
+</section>
+
+<style>
+.ptn{padding:clamp(48px,6vw,80px) 0 clamp(56px,7vw,96px)}
+.ptn .eye{text-align:center;margin-bottom:clamp(24px,3vw,40px)}
+.mq{overflow:hidden;-webkit-mask:none;mask:none}
+.mq ul{display:flex;align-items:center;gap:clamp(40px,5vw,72px);width:max-content;list-style:none;margin:0;padding:0;animation:mq 70s linear infinite}
+.mq:hover ul{animation-play-state:paused}
+.mq li{flex:none;display:flex;align-items:center;height:56px}
+.mq img{display:block;width:auto;filter:grayscale(1);opacity:.55;transition:filter .35s,opacity .35s}
+.mq li:hover img{filter:none;opacity:1}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{overflow-x:auto}}
+</style>
+<section class="ptn" aria-label="Partneři">
+ <span class="eye" id="ptc">Partneři <span class="dim"><span class="odo" data-v="34" id="pto">0</span> bank a pojišťoven, se kterými spolupracuji</span></span>
+ <div class="mq"><ul id="mq"></ul></div>
+</section>
+
+<style>
+.chk{background:var(--dk);color:#fff;border-radius:var(--r);margin:0 clamp(8px,.8vw,12px)}
+.chk .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,7vw,120px)}
+.chk .eye{color:#F3A5B7}
+.chk .lead{color:#A6A9AE;margin-top:24px}
+.res{margin-top:56px;padding-top:28px}
+.score{display:flex;align-items:baseline;gap:14px}
+.score b{font-size:clamp(80px,9vw,140px);font-weight:500;letter-spacing:-.06em;line-height:.85;color:#fff;transition:color .4s}
+.score>span{font-size:18px;color:#A6A9AE}
+.verdict{font-size:20px;line-height:1.35;margin:22px 0 28px;max-width:380px;min-height:2.7em}
+.qs{display:grid;gap:10px;align-content:start}
+.q{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;border-radius:12px;background:#2C2F33;transition:background .3s}
+.q.yes{background:#33363B}
+.q p{font-size:17px;font-weight:400;line-height:1.35}
+.sw{display:flex;flex:none;background:#1A1B1E;border-radius:99px;padding:4px}
+.sw button{height:36px;min-width:56px;padding:0 14px;border:0;border-radius:99px;background:transparent;color:#A6A9AE;font:500 14px var(--f);cursor:pointer;transition:background .25s,color .25s}
+.sw button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.sw button.y[aria-pressed=true]{background:var(--c);color:#fff}
+@media(max-width:900px){.chk .g{grid-template-columns:1fr}.res{margin-top:36px}}
+@media(max-width:480px){.q{flex-direction:column;align-items:flex-start}}
+</style>
+<section class="chk sec" id="check">
+ <div class="wrap g">
+  <div>
+   <span class="eye">Finanční check</span>
+   <h2 class="h2" data-r>Jak na tom jste? Pět otázek, třicet vteřin.</h2>
+   <p class="lead" data-r>Rychlý přehled, kde máte jistotu a kde je prostor zlepšit se.</p>
+   <div class="res" data-r>
+    <div class="score"><b id="sc">0</b><span>z 5 v pořádku</span></div>
+    <p class="verdict" id="vd">Odpovězte na otázky vpravo.</p>
+    <a class="btn" href="#kontakt" id="vbtn"><span class="roll" data-t="Probrat výsledek"></span> →</a>
+   </div>
+  </div>
+  <div class="qs" id="qs"></div>
+ </div>
+</section>
+
+<style>
+.svc .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(48px,6vw,80px)}
+.list{border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) 48px;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);position:relative}
+.it::before{content:"";position:absolute;inset:0 -20px;background:var(--pa);border-radius:12px;transform:scaleY(.6);opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s;z-index:-1}
+.it:hover::before{transform:none;opacity:1}
+.list{position:relative;z-index:0}
+.it .ic{display:grid;place-items:center;width:48px;height:48px;color:var(--c)}
+.it .ic svg{width:28px;height:28px;stroke-width:2.3}
+.it h3{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.025em}
+.it p{color:var(--g);font-weight:400;font-size:16px}
+.it .ar{display:grid;place-items:center;width:44px;height:44px;color:var(--dk);transition:color .3s}
+.it .ar svg{width:32px;height:20px;fill:currentColor;overflow:visible}
+.it .ar .bar{transform-box:fill-box;transform-origin:0 100%;transition:transform .6s cubic-bezier(.65,0,.25,1)}
+.it:hover .ar{color:var(--c)}
+.it:hover .ar .bar{transform:rotate(-90deg)}
+@media(max-width:760px){.svc .top{grid-template-columns:1fr}.it{grid-template-columns:48px minmax(0,1fr) 44px;row-gap:2px;padding:22px 0}.it p{grid-column:2;grid-row:2;font-size:15px}.it .ar{grid-row:1/3;grid-column:3}.it .ic{grid-row:1/3}}
+</style>
+<section class="svc sec wrap" id="sluzby">
+ <div class="top"><div><span class="eye">Služby</span><h2 class="h2" data-r>S čím vám pomůžu</h2></div><p class="lead" data-r>Porovnám nabídky bank a pojišťoven za vás.</p></div>
+ <div class="list" id="list"></div>
+</section>
+
+<style>
+.hs{position:relative}
+.pin{position:sticky;top:76px;height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.pin .hd2{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(32px,4vw,56px)}
+.pin .wrap{width:100%}
+.trk{display:flex;gap:12px;padding:0 max(clamp(18px,3vw,40px),calc((100vw - 1320px)/2 + 40px));will-change:transform}
+.sc{flex:0 0 clamp(300px,32vw,460px);height:min(440px,54svh);border-radius:var(--r);padding:clamp(24px,2.4vw,32px);display:flex;flex-direction:column;justify-content:space-between}
+.sc{position:relative}
+.sc{overflow:hidden}
+.sc>.n,.sc>div{position:relative;z-index:1}
+.sc .si{position:absolute;top:50%;right:-14%;width:88%;aspect-ratio:1;translate:0 -50%;color:currentColor;opacity:.13;pointer-events:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.sc .si svg{width:100%;height:100%;stroke-width:1.2}
+.sc:hover .si{transform:rotate(-8deg) scale(1.04)}
+.s2 .si,.s4 .si{color:var(--c)}
+.sc .n{font-size:clamp(96px,10vw,160px);font-weight:500;line-height:.8;letter-spacing:-.06em}
+.sc h3{font-size:clamp(28px,2.6vw,38px);letter-spacing:-.03em;margin-bottom:10px}
+.sc p{font-size:16px;font-weight:400;max-width:300px;opacity:.8}
+.s1{background:var(--c);color:#fff}.s2{background:var(--pa);color:#5A1023}.s3{background:var(--dk);color:#fff}.s4{background:var(--lt)}
+.s2 .n{color:var(--c)}.s4 .n{color:var(--c)}
+.pc{font-size:14px;color:var(--g);white-space:nowrap}
+.pc b{color:var(--ink);font-weight:500}
+@media(max-width:760px),(prefers-reduced-motion:reduce){.hs{height:auto!important}.pin{position:static;height:auto;display:block;padding:clamp(96px,13vw,180px) 0 0}.trk{overflow-x:auto;scroll-snap-type:x mandatory;padding-top:40px;transform:none!important;scrollbar-width:none;padding-bottom:4px}.sc{scroll-snap-align:center;flex-basis:84vw;height:380px}}
+</style>
+<section class="hs" id="postup">
+ <div class="pin">
+  <div class="wrap hd2"><div><span class="eye">Jak pracuji</span><h2 class="h2">Čtyři kroky. Žádné složitosti.</h2></div><span class="pc"><b id="pcn">1</b> z 4</span></div>
+  <div class="trk" id="trk"></div>
+ </div>
+</section>
+
+<style>
+.tl .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(40px,7vw,120px)}
+.tl .l{position:sticky;top:140px;align-self:start}
+.line{position:relative;padding-left:56px}
+.line::before,.line .fill{content:"";position:absolute;left:8px;top:6px;bottom:12px;width:7px;border-radius:3.5px;background:var(--line)}
+.line .fill{background:var(--c);bottom:auto;height:0}
+.ti{position:relative;padding-bottom:clamp(48px,6vw,80px);opacity:.3;transition:opacity .5s}
+.ti.on{opacity:1}.ti:last-child{padding-bottom:0}
+.ti .mk{position:absolute;left:-48px;top:4px;width:32px;height:20px;fill:var(--line);overflow:visible}
+.ti .mk path{transition:fill .4s}
+.ti .mk .d{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(.35);opacity:.6;transition:fill .4s,opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.ti.on .mk path{fill:var(--c)}
+.ti.on .mk .d{transform:none;opacity:1}
+.ti small{font-size:14px;color:var(--c);font-weight:500}
+.ti h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;margin:6px 0 8px}
+.ti p{color:var(--g);font-weight:400;max-width:360px}
+@media(max-width:820px){.tl .g{grid-template-columns:1fr}.tl .l{position:static}}
+</style>
+<section class="tl sec wrap" id="rok">
+ <div class="g">
+  <div class="l"><span class="eye">Spolupráce</span><h2 class="h2" data-r>Nejsem tu na jeden podpis.</h2><p class="lead" style="margin-top:24px" data-r>Plán žije s vámi. Hlídám termíny a ozvu se, když je potřeba.</p></div>
+  <div class="line" id="line"><span class="fill" id="fill"></span><div id="tis"></div></div>
+ </div>
+</section>
+
+<style>
+.ab{padding-top:0}
+.ab .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
+.ab figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:#62656A}
+.ab figure img{width:100%;height:116%;margin-top:-8%;object-fit:cover;object-position:50% 30%;display:block;will-change:transform}
+.ab blockquote{margin:0;font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-.03em;font-weight:500}
+.ab blockquote em{font-style:normal;color:var(--c)}
+.ab .lead{margin-top:28px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.pills span{padding:10px 16px;border-radius:99px;background:var(--pa);color:#5A1023;font-size:14px;font-weight:500}
+@media(max-width:860px){.ab .g{grid-template-columns:1fr}.ab figure{aspect-ratio:1}}
+</style>
+<section class="ab sec wrap" id="omne">
+ <div class="g">
+  <figure class="mr" data-r><img src="dominik.jpg" alt="Dominik Hrabáček"></figure>
+  <div data-r>
+   <span class="eye">O mně</span>
+   <blockquote>„Neprodávám smlouvy. <em>Stavím plány</em>, kterým klienti rozumí.“</blockquote>
+   <p class="lead">Jsem finanční poradce Imperial Vision, partnera SAB servis. Mluvím lidsky a zůstávám s vámi i po podpisu.</p>
+   <div class="pills" id="pills"><span>Individuálně</span><span>Dlouhodobě</span><span>Srozumitelně</span><span>Transparentně</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.tm{padding-top:0}
+.tm .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
+.tm .lead{margin-top:24px}
+.tm .lk{display:inline-flex;margin-top:32px}
+.fan{position:relative;height:clamp(260px,26vw,340px)}
+.av{position:absolute;left:50%;top:50%;width:clamp(92px,9vw,124px);aspect-ratio:1;margin:calc(clamp(92px,9vw,124px)/-2) 0 0 calc(clamp(92px,9vw,124px)/-2);border-radius:50%;border:4px solid var(--bg);background:var(--pa);color:var(--c);display:grid;place-items:center;font-size:clamp(24px,2.4vw,32px);font-weight:500;letter-spacing:-.03em;overflow:hidden;box-shadow:0 12px 30px -14px rgba(34,36,39,.35);
+ transform:translate(calc(var(--i) * 14px),calc(var(--i) * -2px)) rotate(calc(var(--i) * 4deg));transition:transform .9s cubic-bezier(.2,.9,.2,1.1),box-shadow .3s;transition-delay:calc(var(--k) * 60ms);cursor:default}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.me{background:var(--c);color:#fff}
+.fan.in .av{transform:translate(calc(var(--i) * var(--sp)),calc(var(--i) * var(--i) * 7px)) rotate(calc(var(--i) * 7deg))}
+.fan.in .av:hover{transform:translate(calc(var(--i) * var(--sp)),calc(var(--i) * var(--i) * 7px - 18px)) rotate(0deg) scale(1.1);z-index:9;box-shadow:0 22px 40px -14px rgba(34,36,39,.45);transition-delay:0s}
+.av .nm{position:absolute;left:50%;bottom:-38px;transform:translate(-50%,6px);white-space:nowrap;font-size:13px;font-weight:500;color:var(--ink);background:var(--bg);padding:5px 10px;border-radius:99px;box-shadow:0 6px 18px -8px rgba(34,36,39,.3);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.av{overflow:visible}.av .ph{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:grid;place-items:center}
+.av:hover .nm{opacity:1;transform:translate(-50%,0)}
+.fan{--sp:clamp(46px,5.4vw,78px)}
+@media(max-width:860px){.tm .g{grid-template-columns:1fr}.fan{--sp:clamp(40px,11vw,64px)}}
+</style>
+<section class="tm sec wrap" id="tym">
+ <div class="g">
+  <div>
+   <span class="eye">Tým <span class="dim">Imperial Vision</span></span>
+   <h2 class="h2" data-r>Jsem součástí Imperial Vision.</h2>
+   <p class="lead" data-r>Tým finančních poradců ze Zlínska a partner servisní společnosti SAB servis. Sdílíme stejné hodnoty: férovost, srozumitelnost a dlouhodobou péči o klienty.</p>
+   <a class="btn ln lk" href="https://imperialvision.cz" data-r><span class="roll" data-t="Více o Imperial Vision"></span></a>
+  </div>
+  <div class="fan" id="fan"></div>
+ </div>
+</section>
+
+<style>
+.fq .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(40px,7vw,120px);align-items:start}
+.fq .l{position:sticky;top:120px}
+.fq .lead{margin:24px 0 32px}
+.fi{border-bottom:1px solid var(--line)}
+.fi:first-child{border-top:1px solid var(--line)}
+.fqb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;border:0;background:none;color:var(--ink);font:500 clamp(19px,1.7vw,23px)/1.3 var(--f);letter-spacing:-.02em;text-align:left;cursor:pointer;transition:color .3s}
+.fqb:hover{color:var(--c)}
+.fqb i{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:var(--lt);transition:background .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.fqb i::before,.fqb i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:1px;background:var(--ink);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .35s}
+.fqb i::after{transform:rotate(90deg)}
+.fqb[aria-expanded=true] i{background:var(--c);transform:rotate(135deg)}
+.fqb[aria-expanded=true] i::before,.fqb[aria-expanded=true] i::after{background:#fff}
+.fa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
+.fa>div{overflow:hidden}
+.fa p{color:var(--g);font-weight:400;font-size:16px;line-height:1.55;max-width:560px;padding:0 64px 26px 0;opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .5s}
+.fqb[aria-expanded=true]+.fa{grid-template-rows:1fr}
+.fqb[aria-expanded=true]+.fa p{opacity:1;transform:none;transition-delay:.1s}
+@media(max-width:860px){.fq .g{grid-template-columns:1fr}.fq .l{position:static}}
+</style>
+<section class="fq sec wrap" id="faq">
+ <div class="g">
+  <div class="l"><span class="eye">Časté otázky</span><h2 class="h2" data-r>Na co se lidé ptají.</h2><p class="lead" data-r>Nenašli jste odpověď? Zeptejte se mě přímo.</p><a class="btn ln" href="#kontakt" data-r><span class="roll" data-t="Zeptat se"></span></a></div>
+  <div class="fl" data-r><div class="fi"><button class="fqb" aria-expanded="false" id="fq0" aria-controls="fa0"><span>Kolik stojí vaše poradenství?</span><i aria-hidden="true"></i></button><div class="fa" id="fa0" role="region" aria-labelledby="fq0"><div><p>První schůzka je zdarma a nezávazná. Než cokoli podepíšete, vždy vám otevřeně řeknu, jak jsem za svou práci odměňován.</p></div></div></div><div class="fi"><button class="fqb" aria-expanded="false" id="fq1" aria-controls="fa1"><span>Proč nejít rovnou do banky?</span><i aria-hidden="true"></i></button><div class="fa" id="fa1" role="region" aria-labelledby="fq1"><div><p>Banka vám nabídne hlavně své produkty. Já porovnávám nabídky více než 30 bank a pojišťoven a hledám tu, která sedí právě vám.</p></div></div></div><div class="fi"><button class="fqb" aria-expanded="false" id="fq2" aria-controls="fa2"><span>Co si vzít na první schůzku?</span><i aria-hidden="true"></i></button><div class="fa" id="fa2" role="region" aria-labelledby="fq2"><div><p>Stačí přehled příjmů a výdajů a smlouvy, které teď platíte: pojištění, úvěry, spoření nebo investice. Zbytek probereme spolu.</p></div></div></div><div class="fi"><button class="fqb" aria-expanded="false" id="fq3" aria-controls="fa3"><span>Musím se rozhodnout hned?</span><i aria-hidden="true"></i></button><div class="fa" id="fa3" role="region" aria-labelledby="fq3"><div><p>Ne. Dostanete návrh, čas na rozmyšlení a odpovědi na všechny otázky. Rozhodnutí je vždy na vás.</p></div></div></div><div class="fi"><button class="fqb" aria-expanded="false" id="fq4" aria-controls="fa4"><span>Můžeme se sejít online?</span><i aria-hidden="true"></i></button><div class="fa" id="fa4" role="region" aria-labelledby="fq4"><div><p>Ano. Kromě kanceláří ve Zlíně a ve Valašských Kloboukách se můžeme potkat i online, odkudkoli.</p></div></div></div><div class="fi"><button class="fqb" aria-expanded="false" id="fq5" aria-controls="fa5"><span>Co když už mám smlouvy jinde?</span><i aria-hidden="true"></i></button><div class="fa" id="fa5" role="region" aria-labelledby="fq5"><div><p>To je běžné. Projdeme je, a pokud fungují, nic neměníme. Upravujeme jen tam, kde to dává smysl.</p></div></div></div></div>
+ </div>
+</section>
+
+<style>
+.mp{padding-top:0}
+.mpc{position:relative;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+.mps{position:relative;min-height:clamp(300px,34vw,460px);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.mps svg.drag{cursor:grabbing}
+.mps .cz{fill:var(--pa)}
+.mph{position:absolute;left:18px;bottom:14px;font-size:13px;color:var(--g);pointer-events:none}
+.mps svg{position:absolute;inset:0;width:100%;height:100%}
+
+.mps .ctx text{fill:var(--g);font:400 15px var(--f);opacity:.75}
+.mps .rd{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:2 9;opacity:0;transition:opacity .6s .4s}
+.mp.in .mps .rd{opacity:.7}
+.mpn{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(-30px) scale(.6);opacity:0;transition:transform .8s cubic-bezier(.2,1.5,.3,1),opacity .4s}
+.mp.in .mpn{transform:none;opacity:1}
+.mp.in .mpn.p2{transition-delay:.25s}
+.mpn .lb{fill:var(--ink);transition:fill .3s}
+.mpn text{fill:var(--bg);font:500 15px var(--f);letter-spacing:-.01em}
+
+
+
+.mpn.hl .lb{fill:var(--c)}.mpn.hl text{fill:#fff}
+.ofs{display:grid;align-content:center;gap:10px;padding:clamp(18px,2.4vw,32px)}
+.of{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px 22px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.of:hover{transform:translateY(-3px);box-shadow:0 16px 32px -18px rgba(34,36,39,.35)}
+.of small{display:block;font-size:13px;color:var(--c);font-weight:500;margin-bottom:6px}
+.of b{display:block;font-weight:500;font-size:18px;letter-spacing:-.02em;line-height:1.3}
+.of span{display:inline-flex;margin-top:12px;font-size:14px;color:var(--g);transition:color .3s}
+.of:hover span{color:var(--c)}
+.mp[data-r]{opacity:1;transform:none}
+@media(max-width:860px){.mpc{grid-template-columns:1fr}.mps{min-height:0;aspect-ratio:1000/560}}
+</style>
+<section class="mp sec wrap" id="mapa" data-r>
+ <div style="margin-bottom:clamp(32px,4vw,56px)"><span class="eye">Kanceláře <span class="dim">Zlín a Valašské Klobouky</span></span><h2 class="h2" data-r>Kde mě najdete.</h2></div>
+ <div class="mpc">
+  <div class="mps">
+   <svg viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid slice" aria-label="Mapa kanceláří ve Zlíně a ve Valašských Kloboukách" role="img">
+    <g id="mpg"><path class="cz" id="czp"/><g class="ctx" id="mctx"></g><path class="rd" id="mrd"/><g id="mpins"></g></g>
+   </svg>
+   <span class="mph" aria-hidden="true">Mapu můžete posouvat</span>
+  </div>
+  <div class="ofs">
+   <a class="of" data-pin="pin1" href="https://www.google.com/maps/search/?api=1&amp;query=n%C3%A1m.+T.+G.+Masaryka+2433%2C+760+01+Zl%C3%ADn"><small>Zlín</small><b>nám. T. G. Masaryka 2433<br>760 01 Zlín</b><span>Navigovat ↗</span></a>
+   <a class="of" data-pin="pin2" href="https://www.google.com/maps/search/?api=1&amp;query=Masarykovo+n%C3%A1m.+42%2C+766+01+Vala%C5%A1sk%C3%A9+Klobouky"><small>Valašské Klobouky</small><b>Masarykovo nám. 42<br>766 01 Valašské Klobouky</b><span>Navigovat ↗</span></a>
+  </div>
+ </div>
+</section>
+
+<style>
+.ct{background:var(--c);color:#fff;border-radius:var(--r);margin:0 clamp(8px,.8vw,12px)}
+.ct .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,7vw,120px)}
+.ct .eye{color:#FFD1DC}
+.ct .h2{font-size:clamp(44px,6vw,88px);letter-spacing:-.05em;line-height:.95}
+.info{display:grid;gap:2px;margin-top:56px}
+.info a,.info span{display:block;padding:14px 0;font-size:18px;overflow-wrap:anywhere}
+.info small{display:block;font-size:13px;opacity:.7}
+.info a:hover{opacity:.8}
+form{background:#fff;color:var(--ink);border-radius:var(--r);padding:clamp(22px,3vw,40px);display:grid;gap:16px;align-content:start}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:grid;gap:8px;font-size:14px;font-weight:500}
+input,textarea{font:400 16px var(--f);color:var(--ink);background:var(--lt);border:1.5px solid transparent;border-radius:10px;padding:13px 14px;width:100%;transition:border-color .2s,background .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--c);background:#fff}
+textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;background:var(--lt);font-size:14px;font-weight:400;cursor:pointer;transition:background .2s,color .2s}
+.chips input:checked+label{background:var(--dk);color:#fff}
+.chips input:focus-visible+label{outline:2px solid var(--c);outline-offset:2px}
+.gd{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--g)}
+.gd input{-webkit-appearance:none;appearance:none;width:20px;height:20px;padding:0;margin:0;border-radius:50%;border:1.5px solid #B9BBBE;background:#fff;flex:none;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.gd input:hover{border-color:var(--c)}
+.gd input:checked{border-color:var(--c);background:var(--c);box-shadow:inset 0 0 0 4px #fff}
+.gd input:focus{background:#fff}.gd input:checked:focus{background:var(--c)}
+.gd{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold{position:relative;display:grid;place-items:center;width:28px;height:28px;flex:none;margin:-4px 0 -4px -4px}
+.hold svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.hold circle{fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-dasharray:78.6;stroke-dashoffset:78.6;transition:stroke-width .4s cubic-bezier(.6,0,.3,1)}
+.gd.rel .hold circle{stroke-width:0}
+.gd.rs .hold circle{transition:none}
+.gd.h .hold circle{stroke-dashoffset:0;transition:stroke-dashoffset 2s linear}
+.gd.back .hold circle{transition:stroke-dashoffset 1.4s cubic-bezier(.3,0,.2,1)}
+.err{color:var(--c);font-size:14px;min-height:1em;font-weight:500}
+.ok{display:none;padding:40px 4px}
+form.sent>*:not(.ok){display:none}form.sent .ok{display:block}
+@media(max-width:900px){.ct .g{grid-template-columns:1fr}}
+@media(max-width:520px){.r2{grid-template-columns:1fr}}
+</style>
+<section class="ct sec" id="kontakt">
+ <div class="wrap g">
+  <div>
+   <span class="eye">Kontakt</span>
+   <h2 class="h2" data-r>Pojďme na to.</h2>
+   <p class="lead" style="color:#FFD1DC;margin-top:24px" data-r>Napište mi a ozvu se co nejdříve.</p>
+   <div class="info" data-r>
+    <a href="mailto:dominik.hrabacek@imperialvision.cz"><small>E-mail</small>dominik.hrabacek@imperialvision.cz</a>
+    <a href="tel:+420732721306"><small>Telefon</small>+420 732 721 306</a>
+    <span><small>Kancelář Zlín</small>nám. T. G. Masaryka 2433, 760 01 Zlín</span>
+    <span><small>Kancelář Valašské Klobouky</small>Masarykovo nám. 42, 766 01 Valašské Klobouky</span>
+   </div>
+  </div>
+  <form id="frm" novalidate data-r>
+   <div class="r2">
+    <label class="f">Jméno<input id="fn" name="jmeno" autocomplete="name" required></label>
+    <label class="f">Telefon<input id="fp" name="telefon" type="tel" autocomplete="tel"></label>
+   </div>
+   <label class="f">E-mail<input id="fe" name="email" type="email" autocomplete="email" required></label>
+   <div class="f" style="display:grid;gap:8px;font-size:14px;font-weight:500">Co řešíte<div class="chips" id="chips"></div></div>
+   <label class="f">Zpráva<textarea id="fm" name="zprava"></textarea></label>
+   <label class="gd"><span class="hold"><input type="checkbox" id="fg" required><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/></svg></span>Souhlasím se zpracováním osobních údajů za účelem odpovědi.</label>
+   <p class="err" id="ferr" role="alert"></p>
+   <button class="btn" type="submit" style="justify-self:start"><span class="roll" data-t="Odeslat zprávu"></span> →</button>
+   <div class="ok"><span class="eye">Odesláno</span><h3 class="h2" style="font-size:36px">Děkuji za zprávu.</h3><p class="lead" style="margin-top:12px">Ozvu se vám co nejdříve.</p></div>
+  </form>
+ </div>
+</section>
+
+<style>
+footer{padding:clamp(56px,7vw,96px) 0 28px}
+footer .g{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px;font-size:15px}
+footer h4{margin:0 0 14px;font-size:13px;font-weight:500;color:var(--g)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a:hover{color:var(--c)}
+footer .b{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:clamp(48px,6vw,80px);padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:var(--r);font-size:13px;color:var(--g)}
+@media(max-width:820px){footer .g{grid-template-columns:1fr 1fr}footer .g>div:first-child{grid-column:1/-1}}
+</style>
+<footer>
+ <div class="wrap">
+  <div class="g">
+   <div><a class="logo" href="#top"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M0 4a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z"/><path d="M18 0h26a20 20 0 0 1 0 40H18z"/></svg><b>Dominik Hrabáček</b></a><p style="color:var(--g);font-weight:400;margin-top:16px;max-width:280px;font-size:14px">Finanční poradce Imperial Vision, partner SAB servis.</p><a href="https://imperialvision.cz" aria-label="Imperial Vision"><img src="iv.png" alt="Imperial Vision" width="640" height="218" style="display:block;width:96px;height:auto;margin-top:28px;filter:brightness(0);opacity:.85"></a></div>
+   <div><h4>Web</h4><ul><li><a href="#check">Finanční check</a></li><li><a href="#sluzby">Služby</a></li><li><a href="#postup">Jak pracuji</a></li><li><a href="#omne">O mně</a></li></ul></div>
+   <div><h4>Odkazy</h4><ul><li><a href="https://imperialvision.myplann.cz/login">Klientská zóna</a></li><li><a href="https://imperialvision.cz">Imperial Vision</a></li><li><a href="https://www.sabservis.cz">SAB servis</a></li></ul></div>
+   <div><h4>Kanceláře</h4><ul><li>nám. T. G. Masaryka 2433<br>760 01 Zlín</li><li>Masarykovo nám. 42<br>766 01 Valašské Klobouky</li></ul></div>
+  </div>
+  <div class="b"><span>© 2026 Dominik Hrabáček</span><a href="#">Ochrana osobních údajů</a></div>
+ </div>
+</footer>
+
+<style id="fx">
+:root{--bg:#fff}
+body{background:var(--bg)}
+/* masked reveal */
+.hp{clip-path:inset(0 0 100% 0 round var(--r));transition:clip-path 1.5s cubic-bezier(.75,0,.15,1) .15s}
+.go .hp{clip-path:inset(0 0 0 0 round var(--r))}
+.mr[data-r]{opacity:1;transform:none;clip-path:inset(100% 0 0 0 round var(--r));transition:clip-path 1.4s cubic-bezier(.75,0,.15,1)}
+.mr[data-r] img{scale:1.25;transition:scale 1.8s cubic-bezier(.2,.8,.2,1)}
+.mr.in{clip-path:inset(0 0 0 0 round var(--r))}.mr.in img{scale:1}
+.sc{clip-path:inset(0 0 0 100% round var(--r));transition:clip-path 1.1s cubic-bezier(.75,0,.15,1)}
+.sc.in{clip-path:inset(0 0 0 0 round var(--r))}
+/* split text mask */
+.sm[data-r]{opacity:1;transform:none}
+.sm .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .12em;margin:0 -.08em -.12em}
+.sm .wi{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+.sm.in .wi{transform:none}
+/* crossfade icons with blur */
+.xf{position:relative;display:grid;place-items:center}
+.xf>*{grid-area:1/1;transition:opacity .45s,filter .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.xf>.b{opacity:0;filter:blur(8px);transform:scale(.6) rotate(-20deg)}
+.it:hover .xf>.a{opacity:0;filter:blur(8px);transform:scale(1.4)}
+.it:hover .xf>.b{opacity:1;filter:none;transform:none}
+.it .xf>.b{width:28px;height:28px;fill:var(--c);stroke:none}
+.tg{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--lt);color:var(--ink);cursor:pointer;transition:background .3s}
+.tg:hover{background:var(--pa)}
+.tg svg{grid-area:1/1;width:19px;height:19px;transition:opacity .5s,filter .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.tg .moon{opacity:0;filter:blur(6px);transform:rotate(-60deg) scale(.5)}
+.dark .tg .sun{opacity:0;filter:blur(6px);transform:rotate(90deg) scale(.5)}
+.dark .tg .moon{opacity:1;filter:none;transform:none}
+/* odometer */
+.odo{display:inline-flex;align-items:flex-start;vertical-align:top;line-height:1.25;height:1.25em;overflow:hidden}
+.odo .dg{display:flex;flex-direction:column;flex:none;transition:transform 1.2s cubic-bezier(.2,.9,.2,1)}
+.odo .dg span{height:1.25em;display:block}
+.score b.odo{height:.85em;line-height:.85}.score b.odo .dg span{height:.85em;font-size:inherit;color:inherit}
+.pc .odo{height:1.5em;line-height:1.5}.pc .odo .dg span{height:1.5em}
+/* drag lift */
+.pills span{cursor:grab;touch-action:none;user-select:none;transition:transform .5s cubic-bezier(.2,1.4,.3,1),box-shadow .3s;position:relative}
+.pills span.lift{cursor:grabbing;transition:box-shadow .3s;box-shadow:0 18px 30px -10px rgba(90,16,35,.35);z-index:5}
+/* dark mode */
+.dark{--bg:#131416;--ink:#EDEBE8;--g:#9A9DA2;--line:#2B2D31;--lt:#1F2124;--pa:#3D1823;--dk:#1E2023;--c:#D3234F;--c2:#B51B43;color-scheme:dark}
+.dark .nav{background:rgba(19,20,22,.86)}
+.dark .hp .card,.dark form,.dark footer .b{background:var(--bg);color:var(--ink)}
+.dark input:focus,.dark textarea:focus,.dark .gd input,.dark .gd input:focus{background:var(--bg)}
+.dark .gd input:checked{box-shadow:inset 0 0 0 4px var(--bg)}
+.dark .s2,.dark .pills span{color:#F6D4DD}
+.dark .mq img{filter:grayscale(1) brightness(0) invert(1);opacity:.45}
+.dark .mq li:hover img{filter:none;opacity:1}
+.dark footer img[alt="Imperial Vision"]{filter:brightness(0) invert(1)!important}
+.dark #mb .mi{background:var(--c)}
+.dark .chk,.dark .s3,.dark .menu{background:#1E2023}
+.dark .q{background:#2A2C30}.dark .sw{background:#151618}
+.dark .btn.wh{background:var(--ink);color:var(--bg)}
+.dark .hp .card a,.dark .it .ar{color:var(--ink)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce){.hp,.mr[data-r],.sc{clip-path:none}.sm .wi{transform:none}}
+</style>
+<script>
+{
+const $=i=>document.getElementById(i);
+$('mlinks').innerHTML=[['#top','Domov'],['#check','Finanční check'],['#sluzby','Služby'],['#postup','Jak pracuji'],['#omne','O mně'],['#faq','Časté otázky'],['#kontakt','Kontakt']].map(l=>`<a href="${l[0]}"><span><span class="roll" data-t="${l[1]}"></span></span></a>`).join('');
+const P={
+ home:'<path d="M2.5 11 12 3.5l9.5 7.5"/><path d="M5 9.2V20h14V9.2"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/>',
+ heart:'<path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20z"/>',
+ up:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ car:'<path d="M5 16v-4l2-5h10l2 5v4"/><path d="M3 16h18v3H3z"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+ key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+ doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>'
+};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;
+const DM='<svg class="b" viewBox="0 0 64 40" aria-hidden="true"><path d="M0 4a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z"/><path d="M18 0h26a20 20 0 0 1 0 40H18z"/></svg>';
+/* odometer */
+function odo(el,v){v=String(v);if(el.dataset.cur===v)return;el.dataset.cur=v;el.classList.add('odo');el.setAttribute('aria-label',v);
+ const cols=[...el.querySelectorAll('.dg')];
+ if(cols.length!==v.length){el.innerHTML=[...v].map(()=>`<span class="dg" aria-hidden="true">${'0123456789'.split('').map(d=>`<span>${d}</span>`).join('')}</span>`).join('');}
+ requestAnimationFrame(()=>[...el.querySelectorAll('.dg')].forEach((c,i)=>c.style.transform=`translateY(-${+v[i]*10}%)`));}
+
+
+document.querySelectorAll('.roll').forEach(r=>{r.setAttribute('aria-label',r.dataset.t);r.innerHTML=[...r.dataset.t].map((ch,i)=>`<b aria-hidden="true" style="transition-delay:${i*12}ms">${ch}</b>`).join('')});
+
+/* hero words keep <em> */
+const h1=$('h1');let k=0;
+h1.innerHTML=h1.innerHTML.replace(/(<em>)?([^\s<]+)(<\/em>)?/g,(m,a,w,b)=>`<span class="w"><span style="transition-delay:${.25+(k++)*.08}s">${a||''}${w}${b||''}</span></span>`);
+
+const PT=[["allianz", "Allianz", 27], ["amundi", "Amundi", 34], ["axa", "AXA", 52], ["ceskasporitelna", "Česká spořitelna", 38], ["cofidis", "Cofidis", 44], ["conseq", "Conseq", 34], ["cpp", "ČPP", 40], ["csob-investicni", "ČSOB Hypoteční banka", 33], ["csob", "ČSOB", 48], ["cyrus", "Cyrrus", 24], ["das", "D.A.S.", 52], ["direct", "Direct pojišťovna", 40], ["erv", "ERV Evropská pojišťovna", 39], ["generali-1", "Generali Investments", 25], ["generali-2", "Generali Česká pojišťovna", 23], ["ibisingold-1", "J&T Banka", 21], ["ibisingold", "Ibis InGold", 24], ["investika", "Investika", 21], ["kb", "KB Pojišťovna", 29], ["kooperativa", "Kooperativa", 41], ["maxima", "Maxima pojišťovna", 26], ["mbank", "mBank", 34], ["metlife", "MetLife", 26], ["modrapyramida", "Modrá pyramida", 39], ["nn", "NN", 40], ["oberbank", "Oberbank", 23], ["pillow", "Pillow", 36], ["reifeisenbank", "Raiffeisenbank", 28], ["reifeisensporitelna", "Raiffeisen stavební spořitelna", 24], ["slavia", "Slavia pojišťovna", 31], ["stavebnisportielna", "Stavební spořitelna České spořitelny", 32], ["unicerditbank", "UniCredit Bank", 20], ["uniqa", "UNIQA", 23], ["vzp", "Pojišťovna VZP", 28]];
+const pli=PT.map(p=>`<li><img src="p/${p[0]}.png" alt="${p[1].replace(/&/g,'&amp;')}" style="height:${p[2]}px"></li>`).join('');
+$('mq').innerHTML=pli+pli.replace(/alt="[^"]*"/g,'alt="" aria-hidden="true"');
+/* orbit kolem postavy */
+{
+const hp=document.querySelector('.hp'),orb=$('orb'),cards=[...orb.querySelectorAll('.gl')];
+const RMo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rows=[.3,.6],off=[0,3.1416];
+let ang=0,spd=1,tgt=1,mx=0,tmx=0,last=0,vis=true,hov=null;
+hp.addEventListener('pointermove',e=>{const r=hp.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width-.5;tgt=.25});
+hp.addEventListener('pointerleave',()=>{tmx=0;tgt=1});
+cards.forEach(c=>{c.addEventListener('pointerenter',()=>{hov=c;tgt=0});c.addEventListener('pointerleave',()=>{hov=null;tgt=.25});c.addEventListener('focus',()=>{hov=c;tgt=0});c.addEventListener('blur',()=>{hov=null;tgt=1})});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!RMo)requestAnimationFrame(f)}).observe(hp);
+function place(){
+ const w=hp.clientWidth,h=hp.clientHeight,R=Math.min(w*.4,300),cx=w*.5;
+ cards.forEach((c,i)=>{
+  const a=ang+off[i]+mx*.6,sx=Math.sin(a),cz=Math.cos(a);
+  const x=cx+sx*R-c.offsetWidth/2,y=h*rows[i]+cz*h*.03-c.offsetHeight/2;
+  const s=(.8+.2*(cz+1)/2)*(c===hov?1.08:1);
+  c.style.transform=`translate3d(${x}px,${y}px,0) perspective(1100px) rotateY(${sx*30}deg) scale(${s})`;
+  const front=cz>-.05;c.style.zIndex=front?4:2;c.classList.toggle('fr',front);
+  if(document.body.classList.contains('go'))c.style.opacity=front?1:.55+.3*(cz+1);
+ });
+}
+function f(t){
+ if(!vis)return;const dt=last?Math.min(50,t-last):16;last=t;
+ spd+=(tgt-spd)*.05;mx+=(tmx-mx)*.06;ang+=dt*.00026*spd;
+ place();requestAnimationFrame(f);
+}
+if(RMo){ang=-.35;place()}else requestAnimationFrame(f);
+addEventListener('resize',place);
+}
+/* finanční check */
+const qs=['Mám rezervu alespoň na 3 měsíce výdajů.','Vím, kdy mi končí fixace hypotéky nebo úvěru.','Moje pojištění odpovídá současnému životu.','Pravidelně investuji na budoucnost.','Rozumím všem smlouvám, které platím.'];
+const ans=qs.map(()=>null);
+$('qs').innerHTML=qs.map((q,i)=>`<div class="q" id="q${i}" data-r style="transition-delay:${i*.06}s"><p>${q}</p><div class="sw" role="group" aria-label="Odpověď"><button type="button" class="y" data-i="${i}" data-v="1" aria-pressed="false">Ano</button><button type="button" data-i="${i}" data-v="0" aria-pressed="false">Ne</button></div></div>`).join('');
+const rx=[['Rezerva je základ. Skvělé.','Bez rezervy to drhne. Tohle spravíme jako první.'],['Fixaci máte pod kontrolou.','Konec fixace umí překvapit. Pohlídám ho za vás.'],['Pojištění sedí na váš život. Výborně.','Život se mění, pojištění často ne. Čas na revizi.'],['Peníze pracují za vás. Paráda.','Inflace nespí. I malá částka měsíčně dělá divy.'],['Vzácné. Většina lidí to o sobě říct nemůže.','Nejste sami. Smlouvy rád přeložím do lidštiny.']];
+const vds=['Odpovězte na otázky vpravo.','Je tu hodně prostoru. Projdeme to krok za krokem.','Základ chybí. Začněme rezervou a ochranou.','Půlka hotová. Doladíme zbytek.','Skoro dokonalé. Najdeme poslední mezery.','Výborně. Zkontrolujeme, že plán drží i dál.'];
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;ans[i]=+b.dataset.v;
+ b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('q'+i).classList.toggle('yes',ans[i]===1);
+ const done=ans.filter(a=>a!==null).length,s=ans.filter(a=>a===1).length;
+ odo($('sc'),s);$('sc').style.color=done?(s>=4?'#fff':'#F3A5B7'):'#fff';
+ const zb=qs.length-done;$('vd').textContent=done<qs.length?`${rx[i][ans[i]?0:1]} Zbývá ${zb} ${zb===1?'otázka':zb<5?'otázky':'otázek'}.`:vds[s===0?1:Math.min(5,s+(s<2?1:0))];
+});
+
+/* services */
+const sv=[['home','Hypotéky a úvěry','Bydlení, rekonstrukce, refinancování.'],['up','Spoření a investice','Rezerva a plán do budoucna.'],['heart','Životní pojištění','Ochrana pro vás i rodinu.'],['key','Pojištění majetku','Domov pojištěný na správnou hodnotu.'],['car','Pojištění vozidel','Povinné ručení i havarijní.'],['shield','Odpovědnost','Klid v každodenních situacích.']];
+$('list').innerHTML=sv.map((s,i)=>`<a class="it" href="#kontakt" data-r style="transition-delay:${i*.05}s"><span class="ic">${ic(s[0])}</span><h3>${s[1]}</h3><p>${s[2]}</p><span class="ar" aria-hidden="true"><svg viewBox="0 0 64 40"><path class="bar" d="M0 4a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z"/><path d="M18 0h26a20 20 0 0 1 0 40H18z"/></svg></span></a>`).join('');
+
+/* steps */
+const st=[['Seznámení','Zjistím, co řešíte a co je pro vás důležité.'],['Analýza','Projdu smlouvy a najdu, kde přeplácíte.'],['Návrh','Varianty na míru, srozumitelně vysvětlené.'],['Péče','Hlídám fixace i výročí a ozvu se včas.']];
+const si=['chat','search','doc','bell'];
+$('trk').innerHTML=st.map((s,i)=>`<div class="sc s${i+1}"><span class="si" aria-hidden="true">${ic(si[i])}</span><span class="n">${i+1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('');
+
+/* timeline */
+const tl=[['Den 1','Úvodní schůzka','Seznámíme se a probereme vaše cíle.'],['Do 3 týdnů','Návrh řešení','Analýza a varianty na míru.'],['Měsíc 1','Realizace','Papíry a banky vyřídím za vás.'],['Každý rok','Revize','Projdeme změny a upravíme plán.']];
+$('tis').innerHTML=tl.map(t=>`<div class="ti"><svg class="mk" viewBox="0 0 64 40" aria-hidden="true"><path d="M0 4a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z"/><path class="d" d="M18 0h26a20 20 0 0 1 0 40H18z"/></svg><small>${t[0]}</small><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join('');
+
+$('chips').innerHTML=['Hypotéka','Investice','Pojištění','Kontrola smluv','Jiné'].map((t,i)=>`<input type="checkbox" id="t${i}" name="tema" value="${t}"><label for="t${i}">${t}</label>`).join('');
+
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const start=()=>{$('ld').classList.add('done');document.body.classList.add('go')};
+if(RM)start();else setTimeout(start,900);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+/* FAQ accordion */
+document.querySelectorAll('.fqb').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.fqb').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',o)}));
+/* map: Czech silhouette, drag to pan */
+{const S=6,pr=(lo,la)=>[(lo-12)*64.5*S,(51.1-la)*100*S];
+ const B=[[12.09,50.32],[12.5,50.4],[12.95,50.45],[13.35,50.62],[13.85,50.73],[14.3,50.88],[14.6,51.02],[14.83,50.86],[15,51.02],[15.25,50.99],[15.55,50.78],[16,50.62],[16.3,50.66],[16.45,50.45],[16.2,50.4],[16.55,50.15],[16.85,50.2],[17,50.42],[17.7,50.33],[17.65,50.1],[18,50.02],[18.55,49.92],[18.85,49.52],[18.55,49.48],[18.4,49.32],[18.17,49.28],[18.1,49.12],[17.95,49],[17.85,48.92],[17.55,48.82],[17.1,48.82],[16.95,48.62],[16.55,48.8],[16.1,48.75],[15.8,48.87],[15.2,48.96],[15,49],[14.95,48.78],[14.7,48.58],[14.35,48.56],[14.05,48.6],[13.8,48.77],[13.5,48.96],[13.2,49.12],[12.9,49.35],[12.55,49.62],[12.45,49.75],[12.45,49.98],[12.2,50.1]];
+ const pts=B.map(p=>pr(p[0],p[1]));
+ $('czp').setAttribute('d','M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z');
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ $('mctx').innerHTML=[['Praha',14.42,50.08],['Brno',16.61,49.2],['Olomouc',17.25,49.59],['Ostrava',18.29,49.83]].map(c=>{const p=pr(c[1],c[2]);return `<text x="${p[0]}" y="${p[1]}" text-anchor="middle">${c[0]}</text>`}).join('');
+ const O=[['pin1','p1','Zlín',17.665,49.226],['pin2','p2','Valašské Klobouky',18.007,49.141]],op=O.map(o=>pr(o[3],o[4]));
+ $('mpins').innerHTML=O.map((o,i)=>`<g transform="translate(${op[i][0]} ${op[i][1]})"><g class="mpn ${o[1]}" id="${o[0]}"><rect class="lb" rx="9"/><path class="lb" d="M-7 -11 L0 -1 L7 -11Z"/><text x="0" y="-24" text-anchor="middle">${o[2]}</text></g></g>`).join('');
+ document.querySelectorAll('#mpins .mpn').forEach(p=>{const t=p.querySelector('text'),r=p.querySelector('.lb');try{const bb=t.getBBox();r.setAttribute('x',bb.x-12);r.setAttribute('y',bb.y-7);r.setAttribute('width',bb.width+24);r.setAttribute('height',bb.height+14)}catch(e){}});
+  const[a,b]=op[0],[c,d]=op[1];$('mrd').setAttribute('d',`M${a} ${b} Q ${(a+c)/2} ${Math.min(b,d)-70} ${c} ${d}`);
+ const g=$('mpg'),msv=g.ownerSVGElement;let tx=500-(a+c)/2,ty=300-(b+d)/2,dr=null;
+ const set=()=>{tx=Math.min(80-x0,Math.max(920-x1,tx));ty=Math.min(60-y0,Math.max(460-y1,ty));g.setAttribute('transform',`translate(${tx} ${ty})`)};set();
+ msv.addEventListener('pointerdown',e=>{const m=msv.getScreenCTM();dr={x:e.clientX,y:e.clientY,tx,ty,k:m?m.a:1};msv.setPointerCapture(e.pointerId);msv.classList.add('drag')});
+ msv.addEventListener('pointermove',e=>{if(!dr)return;tx=dr.tx+(e.clientX-dr.x)/dr.k;ty=dr.ty+(e.clientY-dr.y)/dr.k;set()});
+ const end=()=>{dr=null;msv.classList.remove('drag')};msv.addEventListener('pointerup',end);msv.addEventListener('pointercancel',end);}
+/* map pin highlight */
+document.querySelectorAll('.of').forEach(o=>{const p=$(o.dataset.pin);o.addEventListener('pointerenter',()=>p.classList.add('hl'));o.addEventListener('pointerleave',()=>p.classList.remove('hl'))});
+/* split text mask: words slide up from behind the line that clips them */
+const smH=[];
+document.querySelectorAll('.h2,.ab blockquote').forEach(h=>{if(h.closest('.ok'))return;
+ const wrap=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(t);else{const m=document.createElement('span');m.className='wm';const i=document.createElement('span');i.className='wi';i.textContent=t;m.append(i);f.append(m)}});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR'&&!c.classList.contains('wm'))wrap(c)})};
+ wrap(h);h.classList.add('sm');if(!h.hasAttribute('data-r'))h.setAttribute('data-r','');smH.push(h)});
+const smDelay=()=>smH.forEach(h=>{let top=null,ln=-1,k=0;h.querySelectorAll('.wm').forEach(m=>{const t=m.offsetTop;if(top===null||Math.abs(t-top)>4){top=t;ln++;k=0}m.firstChild.style.setProperty('--d',(ln*120+k++*35)+'ms')})});
+smDelay();addEventListener('resize',smDelay);document.fonts&&document.fonts.ready.then(smDelay);
+document.querySelectorAll('.sc').forEach(c=>c.setAttribute('data-r',''));
+/* team fan */
+const team=[1,2,3,4,5,6].map(n=>`t/t${n}.jpg`);
+$('fan').innerHTML=team.map((src,j)=>{const i=j-2.5;return `<div class="av" style="--i:${i};--k:${Math.abs(i)};z-index:${Math.round(6-Math.abs(i))}"><span class="ph"><img src="${src}" alt="Člen týmu Imperial Vision"></span></div>`}).join('');
+$('fan').setAttribute('data-r','');
+document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
+/* partners odometer */
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){odo($('pto'),34);o.disconnect()}}).observe($('ptc'));
+/* drag lift */
+document.querySelectorAll('#pills span').forEach(p=>{let sx,sy,on=false;
+ p.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;sy=e.clientY;p.setPointerCapture(e.pointerId);p.classList.add('lift');p.style.transform='scale(1.08) rotate(-3deg)'});
+ p.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;p.style.transform=`translate(${dx}px,${dy}px) scale(1.08) rotate(${Math.max(-12,Math.min(12,dx*.08))}deg)`});
+ const up=()=>{if(!on)return;on=false;p.classList.remove('lift');p.style.transform=''};
+ p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up)});
+/* dark mode wipe */
+const root=document.documentElement,tg=$('tg');
+const setT=d=>{root.classList.toggle('dark',d);tg.setAttribute('aria-pressed',d);try{localStorage.setItem('dh-theme',d?'dark':'light')}catch(e){}};
+try{if(localStorage.getItem('dh-theme')==='dark')setT(true)}catch(e){}
+tg.addEventListener('click',e=>{const d=!root.classList.contains('dark');
+ if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches){setT(d);return}
+ const r=tg.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ document.startViewTransition(()=>setT(d)).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:800,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-new(root)'}))});
+
+const hd=$('hd'),mb=$('mb');
+const ms=[...document.querySelectorAll('.mlinks a>span')];ms.forEach((x,i)=>x.style.transitionDelay=(.25+i*.05)+'s');
+$('scrim').addEventListener('click',()=>setM(false));
+const setM=o=>{document.body.classList.toggle('mo',o);mb.setAttribute('aria-expanded',o);if(o)$('mx').focus();else mb.focus({preventScroll:true})};
+mb.addEventListener('click',()=>setM(true));$('mx').addEventListener('click',()=>setM(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('mo'))setM(false)});
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>setM(false)));
+
+const hs=$('postup'),trk=$('trk'),pcn=$('pcn'),hpi=$('hpi'),aImg=document.querySelector('.ab figure img');
+const line=$('line'),fill=$('fill'),tis=[...document.querySelectorAll('.ti')];
+const navA=[...document.querySelectorAll('.mlinks a')],secs=navA.map(a=>document.querySelector(a.getAttribute('href')));
+let dist=0;const wide=()=>innerWidth>760&&!RM;
+function size(){if(!wide()){hs.style.height='';return}const lc=trk.lastElementChild,pl=parseFloat(getComputedStyle(trk).paddingLeft)||0;dist=Math.max(0,lc.offsetLeft+lc.offsetWidth+pl-trk.clientWidth);hs.style.height=(innerHeight+dist)+'px'}
+function tick(){
+ const y=scrollY,vh=innerHeight;
+ hd.classList.toggle('scr',y>10);
+ if(wide()){const r=hs.getBoundingClientRect(),p=Math.min(1,Math.max(0,(76-r.top)/(dist||1)));trk.style.transform=`translate3d(${-p*dist}px,0,0)`;odo(pcn,Math.min(4,1+Math.floor(p*3.999)))}
+ if(!RM){
+  if(y<vh*1.2){hpi.style.translate=`0 ${y*.1}px`}
+  const ar=aImg.parentElement.getBoundingClientRect();if(ar.top<vh&&ar.bottom>0)aImg.style.transform=`translate3d(0,${(ar.top-vh/2)*-.07}px,0)`;
+ }
+ const lr=line.getBoundingClientRect(),lp=Math.min(1,Math.max(0,(vh*.6-lr.top)/lr.height));
+ fill.style.height=(lp*(lr.height-24))+'px';
+ tis.forEach(t=>t.classList.toggle('on',t.getBoundingClientRect().top<vh*.6));
+ let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<vh*.4)cur=i});
+}
+let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;tick()})}},{passive:true});
+addEventListener('resize',()=>{size();tick()});
+size();tick();document.fonts&&document.fonts.ready.then(()=>{size();tick()});
+
+const f=$('frm'),er=$('ferr');
+/* hold 2 s to confirm consent */
+{const fg=$('fg'),gd=fg.closest('.gd'),cr=gd.querySelector('.hold circle');let ht,rt,skip=false;
+ const sink=()=>{cr.style.strokeDashoffset=getComputedStyle(cr).strokeDashoffset;gd.classList.remove('h');gd.classList.add('rel');clearTimeout(rt);rt=setTimeout(()=>{gd.classList.add('rs');gd.classList.remove('rel');cr.style.strokeDashoffset='';cr.getBoundingClientRect();gd.classList.remove('rs')},450)};
+ const hs=()=>{skip=false;if(fg.checked)return;clearTimeout(rt);gd.classList.remove('back');gd.classList.add('rs');gd.classList.remove('rel');cr.style.strokeDashoffset='';cr.getBoundingClientRect();gd.classList.remove('rs');gd.classList.add('h');clearTimeout(ht);ht=setTimeout(()=>{fg.checked=true;fg.dispatchEvent(new Event('change',{bubbles:true}));skip=true;sink();er.textContent=''},2000)};
+ const hc=()=>{clearTimeout(ht);if(gd.classList.contains('h')){cr.style.strokeDashoffset=getComputedStyle(cr).strokeDashoffset;gd.classList.remove('h');gd.classList.add('back');cr.getBoundingClientRect();cr.style.strokeDashoffset=''}};
+ gd.addEventListener('pointerdown',hs);['pointerup','pointerleave','pointercancel'].forEach(x=>gd.addEventListener(x,hc));
+ gd.addEventListener('contextmenu',e=>e.preventDefault());
+ fg.addEventListener('keydown',e=>{if(e.key===' '&&!e.repeat)hs()});fg.addEventListener('keyup',e=>{if(e.key===' ')hc()});
+ fg.addEventListener('click',e=>{if(!e.isTrusted)return;if(skip){e.preventDefault();skip=false;return}if(fg.checked){e.preventDefault();er.textContent='Pro potvrzení podržte kroužek 2 sekundy.'}});}
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!$('fn').value.trim()){er.textContent='Vyplňte prosím jméno.';return}
+ if(!/^\S+@\S+\.\S+$/.test($('fe').value.trim())){er.textContent='Zkontrolujte prosím e-mail.';return}
+ if(!$('fg').checked){er.textContent='Potvrďte prosím souhlas se zpracováním údajů.';return}
+ er.textContent='';
+ /* Při nasazení sem doplňte odeslání na formulářový endpoint (např. Formspree nebo PHP skript). */
+ f.classList.add('sent');f.reset();
+});
+}
+</script>
+</body>
+</html>
